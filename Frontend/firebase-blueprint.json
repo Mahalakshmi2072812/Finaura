@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "userProfile": {
+      "title": "UserProfile",
+      "description": "User account settings and profile details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The unique Firebase Auth user ID" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "displayName": { "type": "string", "description": "Display name of the user" },
+        "avatarUrl": { "type": "string", "description": "URL of the profile avatar" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["userId", "email"]
+    },
+    "transaction": {
+      "title": "Transaction",
+      "description": "A single financial record of income or expense",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique transaction ID" },
+        "title": { "type": "string", "description": "Description of the transaction" },
+        "amount": { "type": "number", "description": "Amount in currency" },
+        "type": { "type": "string", "enum": ["income", "expense"], "description": "Whether it is incoming or outgoing cash" },
+        "category": { "type": "string", "description": "Spend category, e.g. Food, Utilities, Transport, Shopping" },
+        "date": { "type": "string", "format": "date", "description": "Date of transaction (YYYY-MM-DD)" },
+        "ownerId": { "type": "string", "description": "The UID of the user who owns this transaction" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Database timestamp of creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Database timestamp of last update" }
+      },
+      "required": ["id", "title", "amount", "type", "category", "date", "ownerId"]
+    },
+    "budget": {
+      "title": "Budget",
+      "description": "A monthly budget limit assigned to a specific spend category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique budget ID" },
+        "category": { "type": "string", "description": "Target spend category" },
+        "limitAmount": { "type": "number", "description": "Limit set for this month" },
+        "monthYear": { "type": "string", "description": "Target month in YYYY-MM format, e.g., '2026-06'" },
+        "ownerId": { "type": "string", "description": "The UID of the user who owns this budget" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp of last update" }
+      },
+      "required": ["id", "category", "limitAmount", "monthYear", "ownerId"]
+    },
+    "savingsGoal": {
+      "title": "SavingsGoal",
+      "description": "A saving target that the user is working towards",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique goals ID" },
+        "name": { "type": "string", "description": "Name of the target milestone" },
+        "targetAmount": { "type": "number", "description": "Desired cash amount" },
+        "currentSaved": { "type": "number", "description": "Current amount contributing today" },
+        "targetDate": { "type": "string", "format": "date", "description": "Deadline for the savings goal" },
+        "ownerId": { "type": "string", "description": "The UID of the user who owns this savings target" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp" }
+      },
+      "required": ["id", "name", "targetAmount", "currentSaved", "targetDate", "ownerId"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "userProfile",
+      "description": "User settings"
+    },
+    "users/{userId}/transactions/{transactionId}": {
+      "schema": "transaction",
+      "description": "User's financial transactions"
+    },
+    "users/{userId}/budgets/{budgetId}": {
+      "schema": "budget",
+      "description": "User's monthly budget goals"
+    },
+    "users/{userId}/goals/{goalId}": {
+      "schema": "savingsGoal",
+      "description": "User's individual savings targets"
+    }
+  }
+}
